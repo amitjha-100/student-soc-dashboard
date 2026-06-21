@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student SOC Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="SOC navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SOC</div>
+          <div>
+            <h1>Student SOC</h1>
+            <p>Training Console</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard sections">
+          <a class="active" href="#overview">Overview</a>
+          <a href="#alerts">Alerts</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#assets">Assets</a>
+        </nav>
+
+        <div class="analyst-card">
+          <span class="eyebrow">Analyst</span>
+          <strong>Tier 1 Lab</strong>
+          <span>Shift: Evening</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Security Operations Center</p>
+            <h2>Alert Monitoring Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="simulateBtn" class="button primary" type="button">Simulate Alert</button>
+            <button id="exportBtn" class="button" type="button">Export JSON</button>
+          </div>
+        </header>
+
+        <section id="overview" class="metrics-grid" aria-label="SOC metrics">
+          <article class="metric">
+            <span>Open Alerts</span>
+            <strong id="openAlerts">0</strong>
+            <small>Needs review</small>
+          </article>
+          <article class="metric">
+            <span>High Severity</span>
+            <strong id="highAlerts">0</strong>
+            <small>Priority queue</small>
+          </article>
+          <article class="metric">
+            <span>Mean Risk</span>
+            <strong id="meanRisk">0</strong>
+            <small>Out of 100</small>
+          </article>
+          <article class="metric">
+            <span>Resolved Today</span>
+            <strong id="resolvedAlerts">0</strong>
+            <small>Closed cases</small>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <section class="panel chart-panel" aria-labelledby="severityTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Distribution</p>
+                <h3 id="severityTitle">Severity Mix</h3>
+              </div>
+              <span id="lastUpdated" class="status-pill">Live</span>
+            </div>
+            <canvas id="severityChart" width="480" height="240" aria-label="Severity chart"></canvas>
+          </section>
+
+          <section class="panel chart-panel" aria-labelledby="trendTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Last 12 Hours</p>
+                <h3 id="trendTitle">Alert Trend</h3>
+              </div>
+            </div>
+            <canvas id="trendChart" width="480" height="240" aria-label="Alert trend chart"></canvas>
+          </section>
+        </section>
+
+        <section id="alerts" class="workspace">
+          <div class="panel alert-panel">
+            <div class="panel-header stacked-on-mobile">
+              <div>
+                <p class="eyebrow">Queue</p>
+                <h3>Security Alerts</h3>
+              </div>
+              <div class="filters" aria-label="Alert filters">
+                <label>
+                  <span>Severity</span>
+                  <select id="severityFilter">
+                    <option value="all">All</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Status</span>
+                  <select id="statusFilter">
+                    <option value="all">All</option>
+                    <option value="open">Open</option>
+                    <option value="investigating">Investigating</option>
+                    <option value="resolved">Resolved</option>
+                  </select>
+                </label>
+                <label class="search-label">
+                  <span>Search</span>
+                  <input id="searchInput" type="search" placeholder="IP, user, alert">
+                </label>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Severity</th>
+                    <th>Alert</th>
+                    <th>Asset</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="alertTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="panel detail-panel" aria-labelledby="detailTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Incident</p>
+                <h3 id="detailTitle">Selected Alert</h3>
+              </div>
+              <span id="detailSeverity" class="severity-badge medium">Medium</span>
+            </div>
+            <dl class="detail-list">
+              <div>
+                <dt>Source IP</dt>
+                <dd id="detailIp">-</dd>
+              </div>
+              <div>
+                <dt>MITRE Technique</dt>
+                <dd id="detailMitre">-</dd>
+              </div>
+              <div>
+                <dt>Recommended Action</dt>
+                <dd id="detailAction">-</dd>
+              </div>
+              <div>
+                <dt>Evidence</dt>
+                <dd id="detailEvidence">-</dd>
+              </div>
+            </dl>
+            <div class="detail-actions">
+              <button id="investigateBtn" class="button primary" type="button">Investigate</button>
+              <button id="resolveBtn" class="button success" type="button">Resolve</button>
+            </div>
+          </aside>
+        </section>
+
+        <section id="timeline" class="dashboard-grid lower-grid">
+          <section class="panel" aria-labelledby="timelineTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Activity</p>
+                <h3 id="timelineTitle">Investigation Timeline</h3>
+              </div>
+            </div>
+            <ol id="timelineList" class="timeline"></ol>
+          </section>
+
+          <section id="assets" class="panel" aria-labelledby="assetTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Coverage</p>
+                <h3 id="assetTitle">Watched Assets</h3>
+              </div>
+            </div>
+            <div id="assetGrid" class="asset-grid"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
