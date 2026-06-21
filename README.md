@@ -40,21 +40,6 @@ No setup is required.
 
 ## GitHub Pages Deployment
 
-After uploading the project to GitHub:
-
-1. Open the repository settings.
-2. Go to **Pages**.
-3. Choose **Deploy from a branch**.
-4. Select branch: `main`.
-5. Select folder: `/root`.
-6. Save.
-
-Your live site will look like:
-
-```text
-https://YOUR_USERNAME.github.io/student-soc-dashboard/
-```
-
 ## Example Use Cases
 
 - Cybersecurity student portfolio project
