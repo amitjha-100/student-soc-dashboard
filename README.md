@@ -2,7 +2,7 @@
 
 A clean, browser-based **Security Operations Center (SOC) dashboard** for cybersecurity students. The project simulates real blue-team alert monitoring workflows without using live attack data, external APIs, or unsafe network activity.
 
-It is built with only **HTML, CSS, and JavaScript**, so it runs directly in the browser and is easy to upload to GitHub Pages.
+It is built with only **HTML, CSS, and JavaScript**, so it runs directly in the browser 
 
 ## Project Preview
 
